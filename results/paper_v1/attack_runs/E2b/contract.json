@@ -1,7 +1,7 @@
 {
   "experiment": "E2b",
-  "code": "819c7444108dbe537134416739594ab7ec6592e080555acbbd0d77139228da23",
-  "config": "2a074489c618970f8093fd028e2fc3a2094b7c6c77827fc17e892b376a1fe611",
+  "code": "a20eba80ff135c3b6057ad0ae660bf615b9f21037ee6e915564c21d868646de3",
+  "config": "6a8ca7acd998e0c2e2e2b9a054cfe3d8ae6043b96da93c070345a36e84ab9794",
   "settings": {
     "steps": 100,
     "checkpoint_interval": 50,
@@ -281,7 +281,7 @@
   "scratch": "/scratch1/pkandpal/docvlm-forgery/runs",
   "settings_path": "/project2/yzhao010_1531/docvlm-forgery/configs/paper_attacks.json",
   "git": {
-    "commit": "c638cdc28f24ab2ea5f3d3efab27d08cbd1e3132",
+    "commit": "31f75de97ea4a3d848e12383e3c48605bf48ffd3",
     "dirty": false
   }
 }
