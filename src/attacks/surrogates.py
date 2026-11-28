@@ -200,9 +200,15 @@ class TargetObjective:
                  "processor_shape": list(official.shape), "page_tile_counts": self.counts,
                  "gradient_method": "official_forward_bpda", "logit_tolerance": tolerance}
         stats["chat_processor_max_abs_difference"] = self.chat_processor_gap
+        # Page-at-a-time vision changes the bf16 summation order on multi-page inputs.
+        # Allow four bf16 units in the last place at the largest reference logit; the
+        # full official-forward comparison (gap) keeps the strict tolerance.
+        scale = float(reference.abs().max())
+        split_tolerance = max(tolerance, 2.0 ** -5 * scale)
+        stats.update(reference_logit_max_abs=scale, pagewise_logit_tolerance=split_tolerance)
         if (not all(torch.isfinite(torch.tensor(v)) for v in (gap, split_gap, approx_mean))
                 or processor_gap > 1e-6 or approx_mean > self.surrogate_tolerance
-                or max(gap, split_gap) > tolerance):
+                or gap > tolerance or split_gap > split_tolerance):
             raise RuntimeError(f"preprocessing/logit parity failed: {stats}")
         return stats
 

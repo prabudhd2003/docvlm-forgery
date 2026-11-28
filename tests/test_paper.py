@@ -172,6 +172,7 @@ def test_runner_plan_run_status_merge(tmp_path, monkeypatch):
 
     docs = ["collected_receipts/external_test/c00104", "collected_receipts/external_test/c00000"]
     monkeypatch.setattr(run, "RESULTS_DIR", tmp_path)
+    monkeypatch.setattr(run, "POLICY_FILE", tmp_path / "E4dev" / "policy_frozen.json")
     monkeypatch.setattr(report, "RESULTS_DIR", tmp_path)
     monkeypatch.setattr(sets, "get", lambda name: docs if name == "R-test" else [])
     monkeypatch.setattr(sets, "frozen", lambda: {"hash": "test", "documents": {d: documents.meta(d) for d in docs}})

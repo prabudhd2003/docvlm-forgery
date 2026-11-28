@@ -130,6 +130,6 @@
     "concurrency": 8,
     "units_per_task": 400,
     "cpu_partition": "main",
-    "constraint": "l40s|a40|a100-80gb"
+    "constraint": "l40s|a40|a100"
   }
 }
