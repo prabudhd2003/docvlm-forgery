@@ -1,0 +1,46 @@
+{
+  "policy_hash": "6b154deb63aadf71649f37f2b8932fa832dc587ac0ff9472ff1929f2d2bf56a9",
+  "ebv_policy": {
+    "receipt": {
+      "band_min_height": 0.12,
+      "band_margin": 0.03,
+      "band_max_height": 0.35,
+      "expanded_margin": 0.03,
+      "expanded_max_height": 0.45,
+      "minimum_box_pixels": 28,
+      "maximum_box_area_fraction": 0.35,
+      "localization_tokens": 96,
+      "localization_attempts": 1
+    },
+    "resume": {
+      "minimum_height": 0.25,
+      "margin": 0.05,
+      "expansion": 0.05,
+      "max_height": 0.7,
+      "expanded_max_height": 0.85,
+      "max_regions_per_page": 4,
+      "max_raw_boxes": 16,
+      "max_crops_per_document": 8,
+      "localization_tokens": 768,
+      "localization_attempts": 2
+    }
+  },
+  "baselines": {
+    "jpeg_quality": 85,
+    "resize_votes": 5,
+    "defense_seed": 566,
+    "multiview_transforms": [
+      "identity",
+      "jpeg_q85",
+      "resize_0.85",
+      "blur_0.5",
+      "brightness_0.95"
+    ],
+    "multiview_minimum_votes": 3
+  },
+  "e4dev_records_sha256": "39905a8f28c7155de269c9a4097dbe0745a5dca69ca16e7b041c852bf8b27deb",
+  "git": {
+    "commit": "510a1b92e19a4b0b79b9bbda862d5e3fb4ed76d9",
+    "dirty": false
+  }
+}
